@@ -1,0 +1,126 @@
+:root {
+  --roxo: #7b61ff;
+  --lilas: #dad7f0;
+  --fundo: #f5f4fa;
+  --texto: #27243a;
+  --sucesso: #35b779;
+  --branco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  background: var(--fundo);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px max(6%, calc((100% - 1100px) / 2));
+  background: var(--branco);
+  box-shadow: 0 2px 12px #27243a12;
+}
+
+.marca {
+  color: var(--roxo);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+nav a {
+  padding: 10px 14px;
+  color: var(--texto);
+  text-decoration: none;
+  border-radius: 10px;
+}
+nav a:hover,
+nav a:focus-visible {
+  background: var(--lilas);
+}
+
+main {
+  width: min(100% - 32px, 1000px);
+  margin: 54px auto;
+}
+.boas-vindas {
+  padding: clamp(28px, 6vw, 64px);
+  color: var(--branco);
+  background: linear-gradient(120deg, var(--roxo), #6045e8);
+  border-radius: 24px;
+}
+.boas-vindas p {
+  max-width: 600px;
+  line-height: 1.6;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.botao {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 20px;
+  color: var(--texto);
+  background: var(--branco);
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.botao:hover,
+.botao:focus-visible {
+  outline: 3px solid var(--sucesso);
+}
+h2 {
+  margin: 38px 0 18px;
+}
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card {
+  padding: 24px;
+  background: var(--branco);
+  border: 1px solid var(--lilas);
+  border-radius: 16px;
+}
+.card h3 {
+  margin-top: 0;
+  color: var(--roxo);
+}
+.card p {
+  min-height: 48px;
+  line-height: 1.5;
+}
+.card a {
+  color: #5941d5;
+  font-weight: 700;
+}
+footer {
+  padding: 24px;
+  color: #625e70;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  main {
+    margin-top: 28px;
+  }
+}
