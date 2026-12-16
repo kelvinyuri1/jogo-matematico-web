@@ -49,15 +49,8 @@ async function buscarConteudos(termo) {
     if (!window.MJ) throw new Error("js/api.js nao carregou.");
     const daApi = await window.MJ.buscarConteudosAPI(termo);
     if (Array.isArray(daApi) && daApi.length) {
-      return { resultados: daApi.map((item) => ({
-        id: item.id ?? null,
-        titulo: item.titulo || item.nome || "Conteúdo",
-        categoria: item.categoria || "geral",
-        nivel: item.nivel || "Geral",
-        descricao: item.descricao || item.resumo || "",
-        conteudo: item.conteudo || item.texto || item.descricao || "",
-        concluido: Boolean(item.concluido)
-      })) };
+      // A integracao ja devolve o contrato unico (mesmo formato da lista local).
+      return { resultados: daApi };
     }
   } catch (erro) {
     console.warn("API de conteudos indisponivel; usando demonstracao local.", erro);

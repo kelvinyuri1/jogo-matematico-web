@@ -1,12 +1,19 @@
-// Chamadas de API do jogo (front-end -> api/integracao.py -> APIs das equipes).
+// Cliente fino da API de integracao (front-end -> api/integracao.py).
 //
-// A API de integracao roda com:  python api/integracao.py   (porta 5000)
-// Se ela estiver fora do ar ou uma URL_* nao estiver configurada, quem chama
-// recebe erro e usa o modo demonstracao local (fallback), sem travar a pagina.
+// O front chama SOMENTE a integracao (localhost:5000) — nunca as APIs das
+// equipes direto. O tratamento dos dados (campos, tipos, ordenacao) fica
+// centralizado la (api/integracao.py, funcoes normalizar_*); aqui so se
+// consome o contrato unico:
 //
-// Usuario logado (paginas/login.html): id e nome ficam em localStorage
-// "mj_usuario" e sao enviados como id_usuario para /api/questoes excluir as
-// questoes que o usuario ja resolveu (historico da API de Login).
+//   questao  {id, categoria, pergunta, opcoes[], correta, explicacao}
+//   login    {id, nome, email, token}
+//   ranking  [{posicao, nome, pontos, desafios}]
+//   conteudo {id, titulo, categoria, nivel, descricao, conteudo, concluido}
+//
+// Se a integracao estiver fora do ar, quem chama recebe erro e usa o modo
+// demonstracao local (fallback), sem travar a pagina.
+// Usuario logado: {id, nome, email} em localStorage "mj_usuario"; o id vai
+// como id_usuario para /api/questoes excluir as ja resolvidas.
 
 const MJ_API_BASE = "http://localhost:5000";
 const MJ_TIMEOUT_MS = 3500;
@@ -53,50 +60,7 @@ function mjSair() {
   localStorage.removeItem("mj_usuario");
 }
 
-// --- Questoes ---------------------------------------------------------------
-
-// Aceita os formatos provaveis da API de Questoes e devolve o formato do quiz:
-// { id, pergunta, opcoes: [textos], correta: indice, explicacao, categoria }
-function mjNormalizarQuestao(bruta) {
-  if (!bruta || typeof bruta !== "object") return null;
-
-  const pergunta = bruta.pergunta || bruta.enunciado || bruta.questao || bruta.texto || "";
-  const lista = bruta.opcoes || bruta.alternativas || bruta.escolhas || [];
-  if (!pergunta || !Array.isArray(lista) || lista.length < 2) return null;
-
-  let correta = -1;
-  const opcoes = lista.map((opcao, indice) => {
-    if (opcao && typeof opcao === "object") {
-      if (opcao.correta === true || opcao.is_correta === true) correta = indice;
-      return String(opcao.texto ?? opcao.opcao ?? opcao.label ?? "");
-    }
-    return String(opcao);
-  });
-
-  if (correta < 0) {
-    const indiceBruto = bruta.correta ?? bruta.resposta_correta ?? bruta.indice_correta ?? bruta.gabarito;
-    if (typeof indiceBruto === "number") correta = indiceBruto;
-    else if (typeof indiceBruto === "string" && /^\d+$/.test(indiceBruto.trim())) {
-      correta = Number(indiceBruto.trim());
-    } else if (typeof indiceBruto === "string") {
-      // A API mandou o texto da resposta certa em vez do indice.
-      correta = opcoes.findIndex((texto) => texto.trim() === indiceBruto.trim());
-    }
-  }
-  if (correta < 0 || correta >= opcoes.length) return null;
-
-  return {
-    id: bruta.id ?? null,
-    categoria: bruta.categoria || bruta.materia || "",
-    pergunta: String(pergunta),
-    opcoes,
-    correta,
-    explicacao:
-      bruta.explicacao || bruta.justificativa || bruta.feedback || ""
-  };
-}
-
-// Uma chamada sorteia UMA questao na integracao. Devolve null se nao houver
+// Uma chamada sorteia UMA questao ja tratada. Devolve null se nao houver
 // mais questoes para o filtro (resposta { questao: null, mensagem }).
 async function mjBuscarQuestaoSorteada({ dificuldade = "", statusQuestoes = "nao_resolvidas" } = {}) {
   const parametros = new URLSearchParams();
@@ -106,48 +70,35 @@ async function mjBuscarQuestaoSorteada({ dificuldade = "", statusQuestoes = "nao
   if (statusQuestoes) parametros.set("status_questoes", statusQuestoes);
 
   const dados = await mjFetch(`/api/questoes?${parametros.toString()}`);
-  if (!dados || dados.questao === null) return null;
-  return mjNormalizarQuestao(dados.questao ?? dados);
+  return dados?.questao ?? null;
 }
 
-// --- Login / Ranking / Conteudos -------------------------------------------
-
+// A integracao ja devolve a sessao {id, nome, email, token}.
 async function mjFazerLogin(email, senha) {
   const dados = await mjFetch("/api/login", {
     method: "POST",
     body: JSON.stringify({ email, senha })
   });
-  const usuarioApi = dados?.usuario && typeof dados.usuario === "object" ? dados.usuario : dados;
-  const id = usuarioApi?.id ?? usuarioApi?.id_usuario ?? null;
-  const nome = usuarioApi?.nome ?? email.split("@")[0];
-  return { id, nome, email, token: dados?.token || null };
+  return {
+    id: dados?.id ?? null,
+    nome: dados?.nome || email.split("@")[0],
+    email: dados?.email || email,
+    token: dados?.token || null
+  };
 }
 
+// Ja vem tratado e ordenado da integracao: [{posicao, nome, pontos, desafios}]
 async function mjBuscarRanking() {
   const dados = await mjFetch("/api/ranking");
-  return mjNormalizarRanking(dados);
+  return Array.isArray(dados?.ranking) ? dados.ranking : [];
 }
 
-function mjNormalizarRanking(dados) {
-  const lista = Array.isArray(dados)
-    ? dados
-    : dados?.ranking || dados?.resultados || dados?.participantes || [];
-  if (!Array.isArray(lista)) return [];
-  return lista
-    .map((item) => ({
-      nome: String(item?.nome || item?.participante || item?.usuario || item?.name || "Participante"),
-      pontos: Number(item?.pontos ?? item?.pontuacao ?? item?.score ?? 0),
-      desafios: Number(item?.desafios ?? item?.desafios_concluidos ?? item?.total_desafios ?? item?.partidas ?? 0)
-    }))
-    .sort((a, b) => b.pontos - a.pontos);
-}
-
+// Ja vem tratado da integracao, no mesmo formato da lista local de demonstracao.
 async function mjBuscarConteudosAPI(termo) {
   const parametros = new URLSearchParams();
   if (termo?.trim()) parametros.set("termo", termo.trim());
   const dados = await mjFetch(`/api/conteudos?${parametros.toString()}`);
-  if (Array.isArray(dados)) return dados;
-  return dados?.resultados || dados?.conteudos || [];
+  return Array.isArray(dados?.resultados) ? dados.resultados : [];
 }
 
 window.MJ = {
@@ -156,7 +107,6 @@ window.MJ = {
   salvarUsuario: mjSalvarUsuario,
   sair: mjSair,
   buscarQuestaoSorteada: mjBuscarQuestaoSorteada,
-  normalizarQuestao: mjNormalizarQuestao,
   fazerLogin: mjFazerLogin,
   buscarRanking: mjBuscarRanking,
   buscarConteudosAPI: mjBuscarConteudosAPI

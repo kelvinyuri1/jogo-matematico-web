@@ -61,8 +61,12 @@ Ordem aplicada ao redesign:
 
 ## Integração com as APIs (`api/integracao.py`)
 
-O front não é só design: as páginas chamam a API de integração
-(`js/api.js`), que repassa para as APIs de cada equipe. Para ligar:
+O front não é só design — e ele só fala com a **API de integração**
+(`js/api.js` → `http://localhost:5000`), nunca com as APIs das equipes
+direto. Cada equipe entrega os dados no formato dela; o tratamento
+(normalização de campos/tipos/ordenação) fica **centralizado** na
+integração (`normalizar_*` em `api/integracao.py`), que devolve um
+contrato único para o front. Para ligar:
 
 ```powershell
 cd api
@@ -81,9 +85,17 @@ Com as duas coisas rodando (site na 8000 e integração na 5000):
 | Conteúdos | `GET /api/conteudos` (quando `URL_CONTEUDOS` for configurada — API do Grupo 4) | Lista local de demonstração em `js/app.js` |
 
 Sem a integração no ar o site continua abrindo e jogável no modo
-demonstração. O formato esperado de cada resposta está normalizado em
-`js/api.js` (`mjNormalizarQuestao` aceita vários nomes de campo:
-`pergunta/enunciado`, `opcoes/alternativas`, `correta/resposta_correta`…).
+demonstração. O contrato único (o que o front consome) é:
+
+- Questão: `{id, categoria, pergunta, opcoes[], correta, explicacao}`
+- Login: `{id, nome, email, token}`
+- Ranking: `{ranking: [{posicao, nome, pontos, desafios}]}` (já ordenado)
+- Conteúdo: `{resultados: [{id, titulo, categoria, nivel, descricao, conteudo, concluido}]}`
+
+Os formatos crus de cada equipe são aceitos só dentro da integração
+(`api/integracao.py`): ela entende variações como
+`pergunta/enunciado`, `opcoes/alternativas` (strings ou objetos),
+`correta/resposta_correta/gabarito` (índice, texto ou letra) etc.
 
 ## GitHub
 
