@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre no Matemática em Jogo para continuar de onde parou nos desafios.">
+  <title>Entrar | Matemática em Jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/login.js" defer></script>
+  <script src="../js/efeitos.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html">
+        <span class="marca-simbolo" aria-hidden="true">×</span>
+        Matemática em Jogo
+      </a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+        <a href="login.html" aria-current="page">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-login">
+    <section class="revelar" aria-labelledby="titulo-login">
+      <h1 id="titulo-login">Entrar</h1>
+      <p>Entre com sua conta para os desafios não repetirem questões que você já resolveu.</p>
+    </section>
+
+    <p id="login-estado" class="login-estado" hidden></p>
+
+    <form id="form-login" class="form-login revelar" data-atraso="1">
+      <label class="campo-login" for="campo-email">
+        E-mail
+        <input id="campo-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="campo-login" for="campo-senha">
+        Senha
+        <input id="campo-senha" name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <div id="login-feedback" class="quiz-feedback" role="status" hidden></div>
+      <button id="login-botao" class="botao" type="submit">Entrar</button>
+    </form>
+
+    <div id="login-sessao" class="hero-acoes revelar" data-atraso="2" hidden>
+      <a class="botao" href="desafios.html">Ir para os desafios</a>
+      <button id="login-sair" class="link-acao" type="button">Sair da conta</button>
+    </div>
+  </main>
+
+  <footer class="site">
+    <span class="marca-rodape">Matemática em Jogo</span>
+    <p>Projeto de extensão: Jogo Matemático Online</p>
+  </footer>
+</body>
+</html>

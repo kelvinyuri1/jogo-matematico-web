@@ -1,0 +1,12 @@
+# Ferramentas locais de design (skills instaladas neste PC)
+.opencode/
+.agents/
+skills-lock.json
+
+# Backend: segredos e ambiente virtual nunca vao para o GitHub
+api/.env
+api/.venv/
+__pycache__/
+*.pyc
+
+.DS_Store

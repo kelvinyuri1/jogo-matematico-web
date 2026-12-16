@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resolva desafios de matemática, acumule pontos e suba no ranking.">
+  <title>Desafios | Matemática em Jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/desafios.js" defer></script>
+  <script src="../js/efeitos.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html">
+        <span class="marca-simbolo" aria-hidden="true">×</span>
+        Matemática em Jogo
+      </a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html" aria-current="page">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+        <a href="login.html">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-desafios">
+    <section class="revelar" aria-labelledby="titulo-desafios">
+      <h1 id="titulo-desafios">Desafios</h1>
+      <p>Cinco perguntas, pontos a cada acerto e seu nome no ranking.</p>
+    </section>
+
+    <div class="quiz-layout">
+      <section class="quiz-painel revelar" data-atraso="1" aria-label="Quiz de matemática">
+        <div class="quiz-topo">
+          <p id="quiz-etapa" class="quiz-etapa">Pergunta 1 de 5</p>
+          <p id="quiz-placar" class="quiz-placar">Pontos: 0</p>
+        </div>
+        <div class="barra-progresso" aria-hidden="true"><span id="quiz-barra"></span></div>
+
+        <h2 id="quiz-pergunta" class="quiz-pergunta">Carregando desafio…</h2>
+        <div id="quiz-opcoes" class="quiz-opcoes"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+        <div id="quiz-acoes" class="quiz-acoes" hidden>
+          <button id="quiz-proxima" type="button" class="botao">Próxima pergunta</button>
+        </div>
+
+        <div id="quiz-final" class="quiz-final" hidden>
+          <p class="quiz-etapa">Sua nota</p>
+          <p id="quiz-nota" class="nota">0 de 5</p>
+          <p id="quiz-texto-final"></p>
+          <div class="hero-acoes">
+            <button id="quiz-reiniciar" type="button" class="botao">Jogar de novo</button>
+            <a class="link-acao" href="ranking.html">Ver ranking</a>
+            <a class="link-acao" href="conteudos.html">Estudar conteúdos</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="painel-dica revelar" data-atraso="2" aria-labelledby="dica-titulo">
+        <h2 id="dica-titulo">Travou em alguma pergunta?</h2>
+        <p>Sem pressa: volte ao conteúdo correspondente, revise o exemplo e tente de novo. Errar também faz parte do jogo.</p>
+        <ul>
+          <li><a href="conteudos.html">Adição sem mistério</a> (operações)</li>
+          <li><a href="conteudos.html">Entendendo as frações</a></li>
+          <li><a href="conteudos.html">Formas geométricas</a></li>
+          <li><a href="conteudos.html">Primeiros passos em porcentagem</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site">
+    <span class="marca-rodape">Matemática em Jogo</span>
+    <p>Projeto de extensão: Jogo Matemático Online</p>
+  </footer>
+</body>
+</html>

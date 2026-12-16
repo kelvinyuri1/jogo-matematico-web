@@ -1,0 +1,56 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "createdAt": "2026-12-15T16:56:21.063Z",
+        "reason": "Transicao com mola pedida explicitamente no brief (Motion/claymorphism)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-15T16:56:28.236Z",
+        "reason": "Canvas creme deliberado da referencia Claude no DESIGN.md, nao padrao generico"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "paginas/*.html"
+        ],
+        "createdAt": "2026-12-15T16:56:33.072Z",
+        "reason": "Canvas creme deliberado da referencia Claude no DESIGN.md, nao padrao generico"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "var(--spring)",
+        "createdAt": "2026-12-15T16:57:37.778Z",
+        "reason": "Transicao com mola pedida explicitamente no brief (Motion/claymorphism)"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-15T16:57:40.865Z",
+        "reason": "Sombra dura deslocada e a assinatura clay do botao/painel, intencional no DESIGN.md"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "paginas/*.html"
+        ],
+        "createdAt": "2026-12-15T16:57:45.749Z",
+        "reason": "Sombra dura deslocada e a assinatura clay do botao/painel, intencional no DESIGN.md"
+      }
+    ]
+  }
+}

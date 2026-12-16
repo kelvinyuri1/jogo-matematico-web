@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jogo matemático com desafios, conteúdos e ranking." />
+    <title>Matemática em Jogo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <script src="js/efeitos.js" defer></script>
+  </head>
+  <body>
+    <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+    <header class="site">
+      <div class="header-inner">
+        <a class="marca" href="index.html">
+          <span class="marca-simbolo" aria-hidden="true">×</span>
+          Matemática em Jogo
+        </a>
+        <nav class="principal" aria-label="Navegação principal">
+          <a href="index.html" aria-current="page">Início</a>
+          <a href="paginas/desafios.html">Desafios</a>
+          <a href="paginas/conteudos.html">Conteúdos</a>
+          <a href="paginas/ranking.html">Ranking</a>
+          <a href="paginas/login.html">Entrar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="titulo-inicio">
+        <div class="revelar">
+          <h1 id="titulo-inicio">Aprender matemática pode ser um <span class="destaque-jogo">jogo!</span></h1>
+          <p class="lead">Resolva desafios, estude conteúdos curtos e veja seu nome no ranking.</p>
+          <div class="hero-acoes">
+            <a class="botao" href="paginas/desafios.html">Começar desafios</a>
+            <a class="link-acao" href="paginas/conteudos.html">Ver conteúdos primeiro</a>
+          </div>
+          <p class="hero-nota">3 trilhas: desafios, conteúdos e ranking</p>
+        </div>
+
+        <div class="mosaico revelar" data-atraso="1">
+          <div class="painel-desafio">
+            <p class="rotulo">Desafio de aquecimento</p>
+            <p class="equacao">7 × 8 = ?</p>
+            <p>Responda na página de desafios e some pontos no ranking.</p>
+            <a class="botao" href="paginas/desafios.html">Responder agora</a>
+          </div>
+          <span class="tile tile-mais" aria-hidden="true">+</span>
+          <span class="tile tile-vezes" aria-hidden="true">×</span>
+          <span class="tile tile-pi" aria-hidden="true">π</span>
+          <span class="tile tile-raiz" aria-hidden="true">√</span>
+        </div>
+      </section>
+
+      <section class="secao-trilhas" aria-labelledby="atalhos-titulo">
+        <div class="titulo-secao revelar">
+          <h2 id="atalhos-titulo">Explore o jogo</h2>
+          <p>Três caminhos, um objetivo: dominar a matemática jogando.</p>
+        </div>
+
+        <div class="lista-trilhas">
+          <a class="trilha revelar" href="paginas/desafios.html" data-atraso="1">
+            <span class="trilha-numero" aria-hidden="true">01</span>
+            <div>
+              <h3>Desafios</h3>
+              <p>Responda às questões, acumule pontos e avance missão a missão.</p>
+            </div>
+            <span class="trilha-seta" aria-hidden="true">→</span>
+          </a>
+
+          <a class="trilha revelar" href="paginas/conteudos.html" data-atraso="2">
+            <span class="trilha-numero" aria-hidden="true">02</span>
+            <div>
+              <h3>Conteúdos</h3>
+              <p>Busque explicações rápidas de frações, operações e geometria.</p>
+            </div>
+            <span class="trilha-seta" aria-hidden="true">→</span>
+          </a>
+
+          <a class="trilha revelar" href="paginas/ranking.html" data-atraso="3">
+            <span class="trilha-numero" aria-hidden="true">03</span>
+            <div>
+              <h3>Ranking</h3>
+              <p>Confira quem está liderando e o que falta para alcançar o topo.</p>
+            </div>
+            <span class="trilha-seta" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <span class="marca-rodape">Matemática em Jogo</span>
+      <p>Projeto de extensão: Jogo Matemático Online</p>
+    </footer>
+  </body>
+</html>
