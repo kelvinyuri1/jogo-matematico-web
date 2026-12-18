@@ -16,7 +16,7 @@
 // como id_usuario para /api/questoes excluir as ja resolvidas.
 
 const MJ_API_BASE = "http://localhost:5000";
-const MJ_TIMEOUT_MS = 3500;
+const MJ_TIMEOUT_MS = 20000;
 
 async function mjFetch(caminho, opcoes = {}) {
   const controlador = new AbortController();
@@ -34,7 +34,7 @@ async function mjFetch(caminho, opcoes = {}) {
       dados = null;
     }
     if (!resposta.ok) {
-      const mensagem = dados?.mensagem || dados?.erro || `Erro ${resposta.status} na API.`;
+      const mensagem = dados?.mensagem || dados?.erro || dados?.error || `Erro ${resposta.status} na API.`;
       throw new Error(mensagem);
     }
     return dados;
@@ -87,6 +87,19 @@ async function mjFazerLogin(email, senha) {
   };
 }
 
+async function mjFazerCadastro(nome, email, senha) {
+  const dados = await mjFetch("/api/cadastro", {
+    method: "POST",
+    body: JSON.stringify({ nome, email, senha })
+  });
+  return {
+    id: dados?.id ?? null,
+    nome: dados?.nome || nome || email.split("@")[0],
+    email: dados?.email || email,
+    token: dados?.token || null
+  };
+}
+
 // Ja vem tratado e ordenado da integracao: [{posicao, nome, pontos, desafios}]
 async function mjBuscarRanking() {
   const dados = await mjFetch("/api/ranking");
@@ -108,6 +121,7 @@ window.MJ = {
   sair: mjSair,
   buscarQuestaoSorteada: mjBuscarQuestaoSorteada,
   fazerLogin: mjFazerLogin,
+  fazerCadastro: mjFazerCadastro,
   buscarRanking: mjBuscarRanking,
   buscarConteudosAPI: mjBuscarConteudosAPI
 };

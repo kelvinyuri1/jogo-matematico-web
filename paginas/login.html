@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilo.css">
-  <script src="../js/api.js" defer></script>
-  <script src="../js/login.js" defer></script>
+  <script src="../js/api.js?v=5" defer></script>
+  <script src="../js/login.js?v=2" defer></script>
   <script src="../js/efeitos.js" defer></script>
 </head>
 <body>
@@ -41,6 +41,11 @@
 
     <p id="login-estado" class="login-estado" hidden></p>
 
+    <div id="abas-auth" class="filtros" role="tablist" aria-label="Alternar entre entrar e cadastrar">
+      <button id="aba-entrar" class="filtro ativo" type="button" role="tab" aria-selected="true" data-aba="entrar">Entrar</button>
+      <button id="aba-cadastrar" class="filtro" type="button" role="tab" aria-selected="false" data-aba="cadastrar">Cadastrar</button>
+    </div>
+
     <form id="form-login" class="form-login revelar" data-atraso="1">
       <label class="campo-login" for="campo-email">
         E-mail
@@ -52,6 +57,23 @@
       </label>
       <div id="login-feedback" class="quiz-feedback" role="status" hidden></div>
       <button id="login-botao" class="botao" type="submit">Entrar</button>
+    </form>
+
+    <form id="form-cadastro" class="form-login" hidden>
+      <label class="campo-login" for="cadastro-nome">
+        Nome
+        <input id="cadastro-nome" name="nome" type="text" autocomplete="name" required>
+      </label>
+      <label class="campo-login" for="cadastro-email">
+        E-mail
+        <input id="cadastro-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="campo-login" for="cadastro-senha">
+        Senha
+        <input id="cadastro-senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Ex.: Senha123 (8+ chars, A-Z, a-z, 0-9)" required>
+      </label>
+      <div id="cadastro-feedback" class="quiz-feedback" role="status" hidden></div>
+      <button id="cadastro-botao" class="botao" type="submit">Criar conta</button>
     </form>
 
     <div id="login-sessao" class="hero-acoes revelar" data-atraso="2" hidden>

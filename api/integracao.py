@@ -52,7 +52,7 @@ def _erro(mensagem, status):
 
 def _get_json(url, params=None):
     """GET numa API da equipe. Devolve (dados, status_http)."""
-    resposta = requests.get(url, params=params, timeout=10)
+    resposta = requests.get(url, params=params, timeout=25)
     try:
         return resposta.json(), resposta.status_code
     except ValueError:
@@ -61,7 +61,7 @@ def _get_json(url, params=None):
 
 def _post_json(url, payload):
     """POST numa API da equipe. Devolve (dados, status_http)."""
-    resposta = requests.post(url, json=payload, timeout=10)
+    resposta = requests.post(url, json=payload, timeout=25)
     try:
         return resposta.json(), resposta.status_code
     except ValueError:
@@ -372,15 +372,36 @@ def fazer_login():
     payload = request.get_json(silent=True) or {}
 
     try:
-        dados, status = _post_json(f"{URL_LOGIN}/login", payload)
+        dados, status = _post_json(f"{URL_LOGIN}/users/login", payload)
     except requests.RequestException as exc:
         return _erro(f"Nao consegui falar com a API de Login: {exc}", 502)
 
     if status >= 400:
-        # Erro da equipe (ex.: credenciais invalidas) volta como veio.
+        if isinstance(dados, dict) and "error" in dados and "erro" not in dados:
+            dados = {**dados, "erro": dados["error"]}
         return jsonify(dados), status
 
     # Sucesso: devolve so a sessao tratada no contrato unico.
+    return jsonify(normalizar_login(dados, payload)), status
+
+
+@integracao.route("/api/cadastro", methods=["POST"])
+def fazer_cadastro():
+    if not URL_LOGIN:
+        return _erro("URL_LOGIN nao configurada no .env da pasta api/.", 503)
+
+    payload = request.get_json(silent=True) or {}
+
+    try:
+        dados, status = _post_json(f"{URL_LOGIN}/users/cadastro", payload)
+    except requests.RequestException as exc:
+        return _erro(f"Nao consegui falar com a API de Login: {exc}", 502)
+
+    if status >= 400:
+        if isinstance(dados, dict) and "error" in dados and "erro" not in dados:
+            dados = {**dados, "erro": dados["error"]}
+        return jsonify(dados), status
+
     return jsonify(normalizar_login(dados, payload)), status
 
 
