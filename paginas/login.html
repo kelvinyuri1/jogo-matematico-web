@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Matemática em Jogo</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/api-config.js" defer></script>
+  <script src="../js/api-modo-infinito.js" defer></script>
+  <script src="../js/login.js" defer></script>
+</head>
+<body>
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html"><span class="marca-simbolo" aria-hidden="true">×</span> Matemática em Jogo</a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+      </nav>
+    </div>
+  </header>
+  <main class="pagina-acesso">
+    <section class="cartao-acesso">
+      <p class="rotulo-acesso">SUA JORNADA CONTINUA</p>
+      <h1>Entre para jogar</h1>
+      <p>Use seu usuário e senha para abrir o Modo Infinito e carregar seu progresso.</p>
+      <form id="form-login" class="form-acesso">
+        <label for="username">Usuário</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-enviar" class="botao" type="submit">Entrar</button>
+        <p id="login-mensagem" class="mensagem-api" role="status" hidden></p>
+      </form>
+      <a class="link-acao" href="../index.html">Voltar ao início</a>
+    </section>
+  </main>
+  <footer class="site"><span class="marca-rodape">Matemática em Jogo</span><p>Projeto de extensão: Jogo Matemático Online</p></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo Infinito | Matemática em Jogo</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/api-config.js" defer></script>
+  <script src="../js/api-modo-infinito.js" defer></script>
+  <script src="../js/modo-infinito.js" defer></script>
+  <script src="../js/efeitos.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html"><span class="marca-simbolo" aria-hidden="true">×</span> Matemática em Jogo</a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+      </nav>
+    </div>
+  </header>
+  <main class="pagina-infinito">
+    <section class="infinito-cabecalho">
+      <div>
+        <h1>Modo Infinito</h1>
+        <p>Até 50 questões, sorteadas pelo servidor sem repetir as já respondidas.</p>
+      </div>
+      <div class="infinito-perfil">Jogador: <strong id="infinito-aluno">Carregando...</strong><button id="infinito-sair" type="button" class="link-acao">Sair</button></div>
+    </section>
+
+    <section class="infinito-painel" id="infinito-painel-jogo" aria-label="Questão do Modo Infinito">
+      <div class="quiz-topo">
+        <p id="infinito-etapa" class="quiz-etapa">Carregando progresso...</p>
+        <p id="infinito-pontos" class="quiz-placar">0 pontos</p>
+      </div>
+      <div class="barra-progresso" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span id="infinito-barra"></span></div>
+      <p id="infinito-estado" class="mensagem-api" role="status">Carregando sessão...</p>
+      <h2 id="infinito-pergunta" class="quiz-pergunta"></h2>
+      <div id="infinito-opcoes" class="quiz-opcoes"></div>
+      <div id="infinito-feedback" class="quiz-feedback" role="status" hidden></div>
+      <button id="infinito-proxima" type="button" class="botao" hidden>Próxima questão</button>
+    </section>
+
+    <section id="infinito-painel-fim" class="infinito-painel" hidden>
+      <p class="rotulo-acesso">CICLO CONCLUÍDO</p>
+      <h2>Você respondeu às 50 questões!</h2>
+      <p>Seu progresso foi salvo na sua conta. Você pode revisar os conteúdos ou iniciar um novo ciclo.</p>
+      <p id="infinito-fim-erro" class="mensagem-api erro" role="status" hidden></p>
+      <div class="hero-acoes">
+        <button id="infinito-reiniciar" type="button" class="botao">Reiniciar ciclo</button>
+        <a href="conteudos.html" class="link-acao">Revisar conteúdos</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site"><span class="marca-rodape">Matemática em Jogo</span><p>Projeto de extensão: Jogo Matemático Online</p></footer>
+</body>
+</html>
