@@ -60,7 +60,7 @@ function escaparHTML(valor = "") {
 
 function criarCartao(item) {
   const icones = { fracoes: "½", operacoes: "＋", geometria: "△" };
-  const cores = { fracoes: "icone-lilas", operacoes: "icone-verde", geometria: "icone-amarelo" };
+  const cores = { fracoes: "icone-amarelo", operacoes: "icone-teal", geometria: "icone-coral" };
   const nomesCategoria = { fracoes: "Frações", operacoes: "Operações", geometria: "Geometria" };
   const categoria = escaparHTML(nomesCategoria[item.categoria] || "Conteúdo");
   const titulo = escaparHTML(item.titulo);
@@ -71,9 +71,10 @@ function criarCartao(item) {
   const estado = concluido ? "Concluído" : "Pendente";
   const classeEstado = concluido ? "concluido" : "pendente";
   const icone = escaparHTML(icones[item.categoria] || "∑");
-  const cor = cores[item.categoria] || "icone-lilas";
+  const cor = cores[item.categoria] || "icone-coral";
+  const classeCategoria = escaparHTML(`cat-${item.categoria || "geral"}`);
 
-  return `<article class="card-conteudo">
+  return `<article class="card-conteudo ${classeCategoria}">
     <div class="icone-conteudo ${cor}" aria-hidden="true">${icone}</div>
     <div class="meta-conteudo"><span>${categoria}</span><span class="nivel">${nivel}</span></div>
     <h3>${titulo}</h3>

@@ -3,111 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Resolva desafios de matemática, acompanhe seu progresso e conquiste XP.">
+  <meta name="description" content="Resolva desafios de matemática, acumule pontos e suba no ranking.">
   <title>Desafios | Matemática em Jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilo.css">
-  <link rel="stylesheet" href="../css/desafios.css">
   <script src="../js/desafios.js" defer></script>
+  <script src="../js/efeitos.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="marca" href="../index.html">Matemática em Jogo</a>
-    <nav aria-label="Navegação principal">
-      <a href="../index.html">Início</a>
-      <a href="desafios.html" aria-current="page">Desafios</a>
-      <a href="conteudos.html">Conteúdos</a>
-      <a href="ranking.html">Ranking</a>
-    </nav>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html">
+        <span class="marca-simbolo" aria-hidden="true">×</span>
+        Matemática em Jogo
+      </a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html" aria-current="page">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+      </nav>
+    </div>
   </header>
 
   <main class="pagina-desafios">
-    <section class="cabecalho-desafios" aria-labelledby="titulo-pagina">
-      <p class="etiqueta">TESTE SEUS CONHECIMENTOS</p>
-      <h1 id="titulo-pagina">Desafios de matemática</h1>
-      <p>Resolva questões, acompanhe seu progresso e conquiste pontos a cada desafio concluído.</p>
-      <label class="rotulo-pesquisa" for="pesquisa-desafios">Qual desafio você procura?</label>
-      <div class="campo-pesquisa">
-        <span aria-hidden="true">⌕</span>
-        <input id="pesquisa-desafios" type="search" placeholder="Ex.: frações, adição, geometria..." autocomplete="off">
-        <button id="limpar-pesquisa" type="button">Limpar</button>
-      </div>
+    <section class="revelar" aria-labelledby="titulo-desafios">
+      <h1 id="titulo-desafios">Desafios</h1>
+      <p>Cinco perguntas, pontos a cada acerto e seu nome no ranking.</p>
     </section>
 
-    <section class="resumo-desafios" aria-label="Seu progresso">
-      <article class="resumo-card">
-        <span class="resumo-icone" aria-hidden="true">🏆</span>
-        <div>
-          <strong id="total-disponiveis">0</strong>
-          <span>Desafios disponíveis</span>
+    <div class="quiz-layout">
+      <section class="quiz-painel revelar" data-atraso="1" aria-label="Quiz de matemática">
+        <div class="quiz-topo">
+          <p id="quiz-etapa" class="quiz-etapa">Pergunta 1 de 5</p>
+          <p id="quiz-placar" class="quiz-placar">Pontos: 0</p>
         </div>
-      </article>
-      <article class="resumo-card">
-        <span class="resumo-icone" aria-hidden="true">⭐</span>
-        <div>
-          <strong id="total-xp">0 XP</strong>
-          <span>Pontos conquistados</span>
-        </div>
-      </article>
-      <article class="resumo-card">
-        <span class="resumo-icone" aria-hidden="true">✓</span>
-        <div>
-          <strong id="total-concluidos">0</strong>
-          <span>Desafios concluídos</span>
-        </div>
-      </article>
-    </section>
+        <div class="barra-progresso" aria-hidden="true"><span id="quiz-barra"></span></div>
 
-    <section aria-labelledby="lista-desafios-titulo">
-      <div class="titulo-lista">
-        <div>
-          <p class="etiqueta">ESCOLHA UMA ATIVIDADE</p>
-          <h2 id="lista-desafios-titulo">Desafios disponíveis</h2>
+        <h2 id="quiz-pergunta" class="quiz-pergunta">Carregando desafio…</h2>
+        <div id="quiz-opcoes" class="quiz-opcoes"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+        <div id="quiz-acoes" class="quiz-acoes" hidden>
+          <button id="quiz-proxima" type="button" class="botao">Próxima pergunta</button>
         </div>
-        <p id="contador-desafios" class="contador-conteudos" aria-live="polite"></p>
-      </div>
 
-      <div class="filtros" aria-label="Filtrar desafios por assunto">
-        <button class="filtro ativo" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button class="filtro" type="button" data-filtro="operacoes" aria-pressed="false">Operações</button>
-        <button class="filtro" type="button" data-filtro="fracoes" aria-pressed="false">Frações</button>
-        <button class="filtro" type="button" data-filtro="geometria" aria-pressed="false">Geometria</button>
-      </div>
+        <div id="quiz-final" class="quiz-final" hidden>
+          <p class="quiz-etapa">Sua nota</p>
+          <p id="quiz-nota" class="nota">0 de 5</p>
+          <p id="quiz-texto-final"></p>
+          <div class="hero-acoes">
+            <button id="quiz-reiniciar" type="button" class="botao">Jogar de novo</button>
+            <a class="link-acao" href="ranking.html">Ver ranking</a>
+            <a class="link-acao" href="conteudos.html">Estudar conteúdos</a>
+          </div>
+        </div>
+      </section>
 
-      <p id="estado-desafios" class="estado-desafios" role="status" hidden></p>
-      <div class="grade-desafios" id="lista-desafios"></div>
-      <p id="sem-resultados" class="sem-resultados" hidden>Nenhum desafio encontrado. Tente outra busca ou categoria.</p>
-    </section>
+      <aside class="painel-dica revelar" data-atraso="2" aria-labelledby="dica-titulo">
+        <h2 id="dica-titulo">Travou em alguma pergunta?</h2>
+        <p>Sem pressa: volte ao conteúdo correspondente, revise o exemplo e tente de novo. Errar também faz parte do jogo.</p>
+        <ul>
+          <li><a href="conteudos.html">Adição sem mistério</a> (operações)</li>
+          <li><a href="conteudos.html">Entendendo as frações</a></li>
+          <li><a href="conteudos.html">Formas geométricas</a></li>
+          <li><a href="conteudos.html">Primeiros passos em porcentagem</a></li>
+        </ul>
+      </aside>
+    </div>
   </main>
 
-  <dialog class="modal-desafio" id="modal-desafio" aria-labelledby="modal-titulo">
-    <div class="modal-cabecalho">
-      <div>
-        <p class="etiqueta">MÃO NA MASSA</p>
-        <h2 id="modal-titulo">Desafio</h2>
-      </div>
-      <button class="fechar-modal" id="fechar-modal" type="button" aria-label="Fechar desafio">×</button>
-    </div>
-    <div class="progresso-questao">
-      <span id="numero-questao">Questão 1 de 3</span>
-      <span id="pontuacao-atual">0 acertos</span>
-    </div>
-    <div class="barra-progresso" aria-hidden="true"><span id="barra-progresso"></span></div>
-    <section id="area-questao" class="area-questao">
-      <h3 id="texto-questao"></h3>
-      <div id="alternativas-questao" class="alternativas-questao"></div>
-      <p id="feedback-questao" class="feedback-questao" role="status" aria-live="polite"></p>
-      <button class="botao botao-desafio" id="confirmar-resposta" type="button" disabled>Confirmar resposta</button>
-      <button class="botao botao-desafio" id="proxima-questao" type="button" hidden>Próxima questão</button>
-    </section>
-    <section id="resultado-desafio" class="resultado-desafio" hidden>
-      <div class="resultado-icone" aria-hidden="true">🎉</div>
-      <h3>Desafio finalizado!</h3>
-      <p id="mensagem-resultado"></p>
-      <p class="xp-resultado" id="xp-resultado"></p>
-      <button class="botao botao-desafio" id="concluir-modal" type="button">Voltar aos desafios</button>
-    </section>
-  </dialog>
-
-  <footer>Projeto de extensão — Jogo Matemático Online</footer>
+  <footer class="site">
+    <span class="marca-rodape">Matemática em Jogo</span>
+    <p>Projeto de extensão: Jogo Matemático Online</p>
+  </footer>
 </body>
 </html>

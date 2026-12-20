@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Confira a pontuação dos participantes do Jogo Matemático.">
+  <title>Ranking | Matemática em Jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/efeitos.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html">
+        <span class="marca-simbolo" aria-hidden="true">×</span>
+        Matemática em Jogo
+      </a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html">Desafios</a>
+        <a href="conteudos.html">Conteúdos</a>
+        <a href="ranking.html" aria-current="page">Ranking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-ranking">
+    <section class="revelar" aria-labelledby="titulo-ranking">
+      <h1 id="titulo-ranking">Ranking</h1>
+      <p>Quem está liderando os desafios e o que falta para você chegar.</p>
+      <p class="aviso-demo">Dados de demonstração: a pontuação real virá da página de desafios.</p>
+    </section>
+
+    <section class="campeao revelar" data-atraso="1" aria-labelledby="campeao-titulo">
+      <span class="medalha" aria-hidden="true">1º</span>
+      <div>
+        <h2 id="campeao-titulo">Liderança atual: Ana Beatriz</h2>
+        <p>48 pontos em 10 desafios concluídos</p>
+      </div>
+      <a class="botao" href="desafios.html">Desafiar agora</a>
+    </section>
+
+    <section aria-labelledby="tabela-titulo">
+      <h2 id="tabela-titulo" class="revelar">Classificação</h2>
+      <div class="tabela-ranking revelar" data-atraso="1">
+        <table>
+          <caption>Posição, participante, desafios concluídos e pontos de cada jogador</caption>
+          <thead>
+            <tr>
+              <th scope="col">Posição</th>
+              <th scope="col">Participante</th>
+              <th scope="col">Desafios</th>
+              <th scope="col" style="text-align:right;">Pontos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="posicao">1</span></td>
+              <td>Ana Beatriz</td>
+              <td>10</td>
+              <td class="pontos">48</td>
+            </tr>
+            <tr>
+              <td><span class="posicao">2</span></td>
+              <td>Bruno Carvalho</td>
+              <td>10</td>
+              <td class="pontos">44</td>
+            </tr>
+            <tr>
+              <td><span class="posicao">3</span></td>
+              <td>Clara Mendes</td>
+              <td>9</td>
+              <td class="pontos">41</td>
+            </tr>
+            <tr>
+              <td><span class="posicao">4</span></td>
+              <td>Diego Santos</td>
+              <td>9</td>
+              <td class="pontos">37</td>
+            </tr>
+            <tr>
+              <td><span class="posicao">5</span></td>
+              <td>Elisa Rocha</td>
+              <td>8</td>
+              <td class="pontos">33</td>
+            </tr>
+            <tr>
+              <td><span class="posicao">6</span></td>
+              <td>Felipe Almeida</td>
+              <td>8</td>
+              <td class="pontos">29</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ranking-acoes revelar" data-atraso="2">
+        <a class="botao" href="desafios.html">Somar pontos nos desafios</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span class="marca-rodape">Matemática em Jogo</span>
+    <p>Projeto de extensão: Jogo Matemático Online</p>
+  </footer>
+</body>
+</html>

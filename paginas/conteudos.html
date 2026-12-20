@@ -5,39 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pesquise conteúdos de matemática e acompanhe seus estudos.">
   <title>Biblioteca de Conteúdos | Matemática em Jogo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFBF2' font-family='Arial' font-weight='bold'%3E%C3%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilo.css">
   <script src="../js/app.js" defer></script>
+  <script src="../js/efeitos.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="marca" href="../index.html">Matemática em Jogo</a>
-    <nav aria-label="Navegação principal">
-      <a href="../index.html">Início</a>
-      <a href="desafios.html">Desafios</a>
-      <a href="conteudos.html" aria-current="page">Conteúdos</a>
-      <a href="ranking.html">Ranking</a>
-    </nav>
+  <canvas id="fundo-simbolos" aria-hidden="true"></canvas>
+
+  <header class="site">
+    <div class="header-inner">
+      <a class="marca" href="../index.html">
+        <span class="marca-simbolo" aria-hidden="true">×</span>
+        Matemática em Jogo
+      </a>
+      <nav class="principal" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="desafios.html">Desafios</a>
+        <a href="conteudos.html" aria-current="page">Conteúdos</a>
+        <a href="ranking.html">Ranking</a>
+      </nav>
+    </div>
   </header>
 
   <main class="pagina-conteudos">
-    <section class="cabecalho-conteudos" aria-labelledby="titulo-pagina">
-      <p class="etiqueta">APRENDA NO SEU RITMO</p>
+    <section class="cabecalho-conteudos revelar" aria-labelledby="titulo-pagina">
       <h1 id="titulo-pagina">Biblioteca de conteúdos</h1>
-      <p>Encontre explicações rápidas para ajudar você nos desafios de matemática.</p>
+      <p class="descricao">Encontre explicações rápidas para os seus desafios de matemática.</p>
       <label class="rotulo-pesquisa" for="pesquisa-conteudos">O que você quer aprender?</label>
       <div class="campo-pesquisa">
         <span aria-hidden="true">⌕</span>
-        <input id="pesquisa-conteudos" type="search" placeholder="Ex.: frações, porcentagem..." autocomplete="off">
+        <input id="pesquisa-conteudos" type="search" placeholder="Ex.: frações, porcentagem…" autocomplete="off">
         <button id="limpar-pesquisa" type="button" aria-label="Limpar pesquisa">Limpar</button>
       </div>
     </section>
 
     <section aria-labelledby="categorias-titulo">
-      <div class="titulo-lista">
-        <div>
-          <p class="etiqueta">ESCOLHA UM ASSUNTO</p>
-          <h2 id="categorias-titulo">Conteúdos para estudar</h2>
-        </div>
+      <div class="titulo-lista revelar">
+        <h2 id="categorias-titulo">Conteúdos para estudar</h2>
         <p id="contador-conteudos" class="contador-conteudos" aria-live="polite"></p>
       </div>
 
@@ -48,12 +56,15 @@
         <button class="filtro" type="button" data-filtro="geometria" aria-pressed="false">Geometria</button>
       </div>
 
-      <p id="estado-conteudos" class="estado-conteudos" role="status">Carregando conteúdos...</p>
+      <p id="estado-conteudos" class="estado-conteudos" role="status">Carregando conteúdos…</p>
       <div class="grade-conteudos" id="lista-conteudos"></div>
       <p id="sem-resultados" class="sem-resultados" hidden>Nenhum conteúdo encontrado. Tente outra busca ou categoria.</p>
     </section>
   </main>
 
-  <footer>Projeto de extensão — Jogo Matemático Online</footer>
+  <footer class="site">
+    <span class="marca-rodape">Matemática em Jogo</span>
+    <p>Projeto de extensão: Jogo Matemático Online</p>
+  </footer>
 </body>
 </html>

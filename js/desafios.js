@@ -1,286 +1,150 @@
-(() => {
-  "use strict";
+// Quiz de demonstracao da pagina Desafios.
+// Perguntas alinhadas aos conteudos da biblioteca (paginas/conteudos.html).
+// Quando a integracao real do grupo estiver pronta, trocar PERGUNTAS pela
+// resposta do endpoint, mantendo o mesmo formato.
 
-  const desafios = [
-    {
-      id: "fracoes-basico",
-      titulo: "Desafio de frações",
-      categoria: "fracoes",
-      nomeCategoria: "Frações",
-      nivel: "Fácil",
-      xp: 50,
-      icone: "½",
-      descricao: "Pratique numerador, denominador e operações simples com frações.",
-      questoes: [
-        { pergunta: "Em uma fração, o número de baixo é chamado de:", opcoes: ["Numerador", "Denominador", "Resultado", "Múltiplo"], correta: 1, explicacao: "O denominador fica abaixo do traço e indica em quantas partes iguais o inteiro foi dividido." },
-        { pergunta: "Qual fração representa metade de um inteiro?", opcoes: ["1/3", "1/4", "1/2", "2/3"], correta: 2, explicacao: "A fração 1/2 representa uma de duas partes iguais." },
-        { pergunta: "Quanto é 1/4 + 1/4?", opcoes: ["1/2", "1/4", "2/8", "1 inteiro"], correta: 0, explicacao: "Como os denominadores são iguais, somamos os numeradores: 1/4 + 1/4 = 2/4 = 1/2." }
-      ]
-    },
-    {
-      id: "operacoes-rapidas",
-      titulo: "Operações rápidas",
-      categoria: "operacoes",
-      nomeCategoria: "Operações",
-      nivel: "Fácil",
-      xp: 50,
-      icone: "＋",
-      descricao: "Resolva contas de adição, subtração e multiplicação.",
-      questoes: [
-        { pergunta: "Quanto é 18 + 7?", opcoes: ["24", "25", "26", "27"], correta: 1, explicacao: "18 + 7 = 25." },
-        { pergunta: "Quanto é 40 − 16?", opcoes: ["22", "23", "24", "26"], correta: 2, explicacao: "40 − 16 = 24." },
-        { pergunta: "Quanto é 6 × 4?", opcoes: ["20", "22", "24", "26"], correta: 2, explicacao: "6 vezes 4 é igual a 24." }
-      ]
-    },
-    {
-      id: "formas-geometricas",
-      titulo: "Explorando a geometria",
-      categoria: "geometria",
-      nomeCategoria: "Geometria",
-      nivel: "Médio",
-      xp: 80,
-      icone: "△",
-      descricao: "Identifique figuras planas e suas principais características.",
-      questoes: [
-        { pergunta: "Quantos lados tem um triângulo?", opcoes: ["2", "3", "4", "5"], correta: 1, explicacao: "O triângulo é uma figura plana formada por três lados." },
-        { pergunta: "Qual figura possui quatro lados iguais e quatro ângulos retos?", opcoes: ["Triângulo", "Círculo", "Quadrado", "Trapézio"], correta: 2, explicacao: "O quadrado possui quatro lados iguais e quatro ângulos retos." },
-        { pergunta: "Quantos vértices tem um retângulo?", opcoes: ["2", "3", "4", "6"], correta: 2, explicacao: "O retângulo possui quatro vértices, que são seus quatro cantos." }
-      ]
-    },
-    {
-      id: "porcentagem-na-pratica",
-      titulo: "Porcentagem na prática",
-      categoria: "operacoes",
-      nomeCategoria: "Operações",
-      nivel: "Difícil",
-      xp: 100,
-      icone: "%",
-      descricao: "Aplique porcentagens em situações do dia a dia.",
-      questoes: [
-        { pergunta: "Quanto é 10% de 200?", opcoes: ["10", "20", "30", "40"], correta: 1, explicacao: "10% é um décimo. Um décimo de 200 é 20." },
-        { pergunta: "Um produto de R$ 80 recebeu desconto de 25%. Qual foi o valor do desconto?", opcoes: ["R$ 10", "R$ 15", "R$ 20", "R$ 25"], correta: 2, explicacao: "25% é um quarto. Um quarto de 80 é 20." },
-        { pergunta: "Uma turma tem 30 estudantes. Se 50% participaram de uma atividade, quantos participaram?", opcoes: ["10", "12", "15", "20"], correta: 2, explicacao: "50% representa a metade. Metade de 30 é 15." }
-      ]
-    }
-  ];
+const PERGUNTAS = [
+  {
+    categoria: "Operações",
+    pergunta: "Quanto é 12 + 15?",
+    opcoes: ["25", "27", "29", "17"],
+    correta: 1,
+    explicacao: "Juntamos as parcelas: 12 mais 15 dá 27. Revise em Adição sem mistério."
+  },
+  {
+    categoria: "Frações",
+    pergunta: "Em 3/4, quantas partes do inteiro foram consideradas?",
+    opcoes: ["4", "1", "3", "7"],
+    correta: 2,
+    explicacao: "O numerador é 3: foram consideradas 3 partes. Veja Entendendo as frações."
+  },
+  {
+    categoria: "Geometria",
+    pergunta: "Quantos lados tem um triângulo?",
+    opcoes: ["4 lados", "5 lados", "2 lados", "3 lados"],
+    correta: 3,
+    explicacao: "Triângulos têm 3 lados e 3 vértices. Confira em Formas geométricas."
+  },
+  {
+    categoria: "Operações",
+    pergunta: "Quanto é 25% de 100?",
+    opcoes: ["25", "50", "100", "75"],
+    correta: 0,
+    explicacao: "Porcentagem é quantidade em cada 100: 25% de 100 é 25. Veja Primeiros passos em porcentagem."
+  },
+  {
+    categoria: "Operações",
+    pergunta: "Quanto é 9 × 6?",
+    opcoes: ["56", "54", "63", "45"],
+    correta: 1,
+    explicacao: "9 × 6 = 54. Se errou, volte ao conteúdo de Operações e tente de novo."
+  }
+];
 
-  const CHAVE = "matematica-em-jogo-progresso-desafios-v1";
-  const estadoInicial = { concluidos: [], xp: 0, resultados: {} };
+document.addEventListener("DOMContentLoaded", () => {
+  const etapa = document.querySelector("#quiz-etapa");
+  const placar = document.querySelector("#quiz-placar");
+  const barra = document.querySelector("#quiz-barra");
+  const perguntaEl = document.querySelector("#quiz-pergunta");
+  const opcoesEl = document.querySelector("#quiz-opcoes");
+  const feedbackEl = document.querySelector("#quiz-feedback");
+  const acoesEl = document.querySelector("#quiz-acoes");
+  const finalEl = document.querySelector("#quiz-final");
+  const notaEl = document.querySelector("#quiz-nota");
+  const textoFinalEl = document.querySelector("#quiz-texto-final");
+  const reiniciarBtn = document.querySelector("#quiz-reiniciar");
 
-  function carregarProgresso() {
-    try {
-      const salvo = JSON.parse(localStorage.getItem(CHAVE));
-      if (!salvo || !Array.isArray(salvo.concluidos)) return { ...estadoInicial };
-      return {
-        concluidos: salvo.concluidos,
-        xp: Number(salvo.xp) || 0,
-        resultados: salvo.resultados && typeof salvo.resultados === "object" ? salvo.resultados : {}
-      };
-    } catch {
-      return { ...estadoInicial };
-    }
+  if (!perguntaEl || !opcoesEl) return;
+
+  let indice = 0;
+  let pontos = 0;
+  let respondido = false;
+
+  function atualizarCabecalho() {
+    etapa.textContent = `Pergunta ${Math.min(indice + 1, PERGUNTAS.length)} de ${PERGUNTAS.length}`;
+    placar.textContent = `Pontos: ${pontos}`;
+    barra.style.transform = `scaleX(${indice / PERGUNTAS.length})`;
   }
 
-  let progresso = carregarProgresso();
-  let categoriaSelecionada = "todos";
-  let desafioAtual = null;
-  let indiceQuestao = 0;
-  let acertos = 0;
-  let respostaSelecionada = null;
-  let respostaConfirmada = false;
+  function mostrarPergunta() {
+    respondido = false;
+    const atual = PERGUNTAS[indice];
+    atualizarCabecalho();
+    perguntaEl.textContent = atual.pergunta;
+    feedbackEl.hidden = true;
+    acoesEl.hidden = true;
+    opcoesEl.innerHTML = atual.opcoes
+      .map((texto, i) => `<button type="button" class="opcao" data-indice="${i}">${texto}</button>`)
+      .join("");
 
-  const $ = (seletor) => document.querySelector(seletor);
-  const lista = $("#lista-desafios");
-  const campo = $("#pesquisa-desafios");
-  const contador = $("#contador-desafios");
-  const semResultados = $("#sem-resultados");
-  const modal = $("#modal-desafio");
-
-  function salvarProgresso() {
-    localStorage.setItem(CHAVE, JSON.stringify(progresso));
-  }
-
-  function escaparHTML(valor) {
-    return String(valor).replace(/[&<>"']/g, (caractere) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[caractere]);
-  }
-
-  function atualizarResumo() {
-    $("#total-disponiveis").textContent = desafios.length;
-    $("#total-xp").textContent = `${progresso.xp} XP`;
-    $("#total-concluidos").textContent = progresso.concluidos.length;
-  }
-
-  function criarCartao(desafio) {
-    const concluido = progresso.concluidos.includes(desafio.id);
-    const categoria = escaparHTML(desafio.nomeCategoria);
-    const titulo = escaparHTML(desafio.titulo);
-    const descricao = escaparHTML(desafio.descricao);
-    const status = concluido ? "✓ Desafio concluído" : "○ Pendente";
-    const classeStatus = concluido ? "concluido" : "";
-    const resultadoAnterior = progresso.resultados[desafio.id];
-    const detalheAnterior = resultadoAnterior ? ` · Melhor resultado: ${resultadoAnterior.acertos}/${desafio.questoes.length}` : "";
-
-    return `<article class="card-desafio">
-      <div class="icone-desafio ${desafio.categoria}" aria-hidden="true">${escaparHTML(desafio.icone)}</div>
-      <div class="meta-desafio"><span>${categoria}</span><span class="nivel-desafio">${escaparHTML(desafio.nivel)}</span></div>
-      <h3>${titulo}</h3>
-      <p>${descricao}</p>
-      <div class="detalhes-desafio"><span>${desafio.questoes.length} questões</span><span class="xp-desafio">${desafio.xp} XP</span></div>
-      <div class="status-desafio ${classeStatus}">${status}${escaparHTML(detalheAnterior)}</div>
-      <button class="botao-iniciar" type="button" data-iniciar="${escaparHTML(desafio.id)}">${concluido ? "Jogar novamente" : "Iniciar desafio"}</button>
-    </article>`;
-  }
-
-  function atualizarLista() {
-    const termo = campo.value.trim().toLocaleLowerCase("pt-BR");
-    const filtrados = desafios.filter((desafio) => {
-      const correspondeCategoria = categoriaSelecionada === "todos" || desafio.categoria === categoriaSelecionada;
-      const texto = `${desafio.titulo} ${desafio.nomeCategoria} ${desafio.descricao} ${desafio.nivel}`.toLocaleLowerCase("pt-BR");
-      return correspondeCategoria && texto.includes(termo);
-    });
-
-    lista.innerHTML = filtrados.map(criarCartao).join("");
-    contador.textContent = `${filtrados.length} ${filtrados.length === 1 ? "desafio" : "desafios"}`;
-    semResultados.hidden = filtrados.length > 0;
-    atualizarResumo();
-  }
-
-  function abrirDesafio(id) {
-    desafioAtual = desafios.find((item) => item.id === id);
-    if (!desafioAtual) return;
-    indiceQuestao = 0;
-    acertos = 0;
-    respostaSelecionada = null;
-    respostaConfirmada = false;
-    $("#area-questao").hidden = false;
-    $("#resultado-desafio").hidden = true;
-    $("#modal-titulo").textContent = desafioAtual.titulo;
-    renderizarQuestao();
-    modal.showModal();
-  }
-
-  function renderizarQuestao() {
-    const questao = desafioAtual.questoes[indiceQuestao];
-    respostaSelecionada = null;
-    respostaConfirmada = false;
-    $("#numero-questao").textContent = `Questão ${indiceQuestao + 1} de ${desafioAtual.questoes.length}`;
-    $("#pontuacao-atual").textContent = `${acertos} ${acertos === 1 ? "acerto" : "acertos"}`;
-    $("#barra-progresso").style.width = `${(indiceQuestao / desafioAtual.questoes.length) * 100}%`;
-    $("#texto-questao").textContent = questao.pergunta;
-    $("#feedback-questao").textContent = "";
-    $("#feedback-questao").className = "feedback-questao";
-    $("#confirmar-resposta").hidden = false;
-    $("#confirmar-resposta").disabled = true;
-    $("#proxima-questao").hidden = true;
-
-    $("#alternativas-questao").innerHTML = questao.opcoes.map((opcao, indice) => `
-      <label class="alternativa">
-        <input type="radio" name="resposta-desafio" value="${indice}">
-        <span>${escaparHTML(opcao)}</span>
-      </label>
-    `).join("");
-
-    $("#alternativas-questao").querySelectorAll('input[name="resposta-desafio"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (respostaConfirmada) return;
-        respostaSelecionada = Number(radio.value);
-        $("#confirmar-resposta").disabled = false;
-      });
+    opcoesEl.querySelectorAll(".opcao").forEach((botao) => {
+      botao.addEventListener("click", () => responder(Number(botao.dataset.indice)));
     });
   }
 
-  function confirmarResposta() {
-    if (respostaSelecionada === null || respostaConfirmada) return;
-    respostaConfirmada = true;
-    const questao = desafioAtual.questoes[indiceQuestao];
-    const acertou = respostaSelecionada === questao.correta;
-    if (acertou) acertos += 1;
+  function responder(escolha) {
+    if (respondido) return;
+    respondido = true;
+    const atual = PERGUNTAS[indice];
+    const certa = escolha === atual.correta;
+    if (certa) pontos += 1;
 
-    const alternativas = $("#alternativas-questao").querySelectorAll(".alternativa");
-    alternativas.forEach((label, indice) => {
-      const radio = label.querySelector("input");
-      radio.disabled = true;
-      if (indice === questao.correta) label.classList.add("correta");
-      else if (indice === respostaSelecionada) label.classList.add("incorreta");
+    opcoesEl.querySelectorAll(".opcao").forEach((botao, i) => {
+      botao.disabled = true;
+      if (i === atual.correta) botao.classList.add("correta");
+      else if (i === escolha) botao.classList.add("errada");
     });
 
-    const feedback = $("#feedback-questao");
-    feedback.textContent = `${acertou ? "Muito bem! " : "Não foi dessa vez. "}${questao.explicacao}`;
-    feedback.classList.add(acertou ? "correto" : "errado");
-    $("#pontuacao-atual").textContent = `${acertos} ${acertos === 1 ? "acerto" : "acertos"}`;
-    $("#confirmar-resposta").hidden = true;
-    $("#proxima-questao").hidden = false;
-    $("#proxima-questao").textContent = indiceQuestao === desafioAtual.questoes.length - 1 ? "Ver resultado" : "Próxima questão";
+    feedbackEl.hidden = false;
+    feedbackEl.className = `quiz-feedback ${certa ? "ok" : "erro"}`;
+    feedbackEl.setAttribute("role", "status");
+    feedbackEl.innerHTML = `<p><strong>${certa ? "Isso aí, resposta certa!" : "Quase lá."}</strong> ${atual.explicacao}</p>`;
+    acoesEl.hidden = false;
+    atualizarCabecalho();
+    barra.style.transform = `scaleX(${(indice + 1) / PERGUNTAS.length})`;
+    document.querySelector("#quiz-proxima").focus();
   }
 
-  function finalizarDesafio() {
-    const jaConcluido = progresso.concluidos.includes(desafioAtual.id);
-    const xpGanho = jaConcluido ? 0 : Math.round((acertos / desafioAtual.questoes.length) * desafioAtual.xp);
-
-    if (!jaConcluido) {
-      progresso.concluidos.push(desafioAtual.id);
-      progresso.xp += xpGanho;
-    }
-    progresso.resultados[desafioAtual.id] = {
-      acertos,
-      total: desafioAtual.questoes.length,
-      data: new Date().toISOString()
-    };
-    salvarProgresso();
-    atualizarResumo();
-    atualizarLista();
-
-    $("#area-questao").hidden = true;
-    $("#resultado-desafio").hidden = false;
-    $("#barra-progresso").style.width = "100%";
-    $("#numero-questao").textContent = "Resultado";
-    $("#pontuacao-atual").textContent = `${acertos}/${desafioAtual.questoes.length} acertos`;
-    $("#mensagem-resultado").textContent = `Você acertou ${acertos} de ${desafioAtual.questoes.length} questões. ${jaConcluido ? "Este desafio já estava concluído, então seus XP não foram contabilizados novamente." : "O desafio foi marcado como concluído."}`;
-    $("#xp-resultado").textContent = jaConcluido ? "0 XP adicionais" : `+${xpGanho} XP conquistados`;
-  }
-
-  $("#confirmar-resposta").addEventListener("click", confirmarResposta);
-  $("#proxima-questao").addEventListener("click", () => {
-    if (!respostaConfirmada) return;
-    if (indiceQuestao < desafioAtual.questoes.length - 1) {
-      indiceQuestao += 1;
-      renderizarQuestao();
+  function avancar() {
+    indice += 1;
+    if (indice >= PERGUNTAS.length) {
+      mostrarFinal();
     } else {
-      finalizarDesafio();
+      mostrarPergunta();
     }
-  });
+  }
 
-  $("#fechar-modal").addEventListener("click", () => modal.close());
-  $("#concluir-modal").addEventListener("click", () => modal.close());
-  modal.addEventListener("click", (evento) => {
-    if (evento.target === modal) modal.close();
-  });
+  function mostrarFinal() {
+    perguntaEl.hidden = true;
+    opcoesEl.hidden = true;
+    feedbackEl.hidden = true;
+    acoesEl.hidden = true;
+    etapa.textContent = "Desafios concluídos";
+    placar.textContent = `Pontos: ${pontos}`;
+    barra.style.transform = "scaleX(1)";
+    notaEl.textContent = `${pontos} de ${PERGUNTAS.length}`;
+    textoFinalEl.textContent =
+      pontos === PERGUNTAS.length
+        ? "Perfeito! Você acertou todas. Veja sua posição no ranking."
+        : pontos >= 3
+          ? "Mandou bem! Reforce os conteúdos em que errou e tente superar sua nota."
+          : "Bom começo. Visite a biblioteca de conteúdos e volte para tentar de novo.";
+    finalEl.hidden = false;
+    reiniciarBtn.focus();
+  }
 
-  lista.addEventListener("click", (evento) => {
-    const botao = evento.target.closest("[data-iniciar]");
-    if (botao) abrirDesafio(botao.dataset.iniciar);
-  });
+  function reiniciar() {
+    indice = 0;
+    pontos = 0;
+    finalEl.hidden = true;
+    perguntaEl.hidden = false;
+    opcoesEl.hidden = false;
+    opcoesEl.querySelectorAll(".opcao").forEach((b) => b.remove());
+    mostrarPergunta();
+  }
 
-  document.querySelectorAll(".filtro[data-filtro]").forEach((botao) => {
-    botao.addEventListener("click", () => {
-      categoriaSelecionada = botao.dataset.filtro;
-      document.querySelectorAll(".filtro[data-filtro]").forEach((item) => {
-        const ativo = item === botao;
-        item.classList.toggle("ativo", ativo);
-        item.setAttribute("aria-pressed", String(ativo));
-      });
-      atualizarLista();
-    });
-  });
+  document.querySelector("#quiz-proxima")?.addEventListener("click", avancar);
+  reiniciarBtn?.addEventListener("click", reiniciar);
 
-  campo.addEventListener("input", atualizarLista);
-  $("#limpar-pesquisa").addEventListener("click", () => {
-    campo.value = "";
-    campo.focus();
-    atualizarLista();
-  });
-
-  atualizarLista();
-})();
+  mostrarPergunta();
+});
